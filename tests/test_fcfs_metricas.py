@@ -37,6 +37,18 @@ class TestFCFS(unittest.TestCase):
         esperado = [(0, 10), (21, 29)]
         self.assertEqual(fcfs(processos), esperado)
 
+    def test_entrada_fora_de_ordem_de_chegada(self):
+        # o primeiro do arquivo chega depois, entao o FCFS atende pela ordem de chegada
+        processos = [(4, 2), (0, 3), (2, 1)]
+        esperado = [(4, 6), (0, 3), (3, 4)]
+        self.assertEqual(fcfs(processos), esperado)
+
+    def test_empate_na_chegada(self):
+        # os dois chegam juntos em 2, entao vai quem aparece primeiro no arquivo
+        processos = [(2, 4), (2, 2)]
+        esperado = [(2, 6), (6, 8)]
+        self.assertEqual(fcfs(processos), esperado)
+
 
 class TestMetricas(unittest.TestCase):
     def test_exemplo_enunciado(self):
