@@ -26,6 +26,10 @@ class TestFCFS(unittest.TestCase):
         esperado = [(0, 10), (10, 14), (14, 20), (20, 28)]
         self.assertEqual(fcfs(processos), esperado)
 
+    def test_um_unico_processo(self):
+        # a cpu fica parada ate o processo chegar
+        self.assertEqual(fcfs([(3, 4)]), [(3, 7)])
+
 
 class TestMetricas(unittest.TestCase):
 
