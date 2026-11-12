@@ -25,8 +25,38 @@ def fcfs(processos):
     return resultado
 
 
+# Shortest Job First (nao preemptivo): entre os que ja chegaram, roda o de menor duracao.
+# Em caso de empate na duracao, vai quem chegou primeiro (e, entre chegadas iguais, quem aparece primeiro no arquivo)
 def sjf(processos):
-    raise NotImplementedError
+    resultado = [None] * len(processos)
+    n = len(processos)
+    # sorted e estavel, entao em caso de empate a ordem do arquivo e mantida
+    ordem = sorted(range(n), key=lambda i: processos[i][0])
+
+    proximo = 0  # posicao em `ordem` do proximo processo que ainda nao chegou
+    prontos = []  # processos que ja chegaram e aguardam a cpu
+    tempo = 0
+
+    while proximo < n or prontos:
+        # coloca na lista todo mundo que ja chegou ate o tempo atual
+        while proximo < n and processos[ordem[proximo]][0] <= tempo:
+            prontos.append(ordem[proximo])
+            proximo += 1
+
+        # lista vazia: cpu fica parada ate o proximo processo chegar
+        if not prontos:
+            tempo = processos[ordem[proximo]][0]
+            continue
+
+        # menor duracao; min devolve o primeiro em caso de empate, preservando a ordem de chegada
+        atual = min(prontos, key=lambda i: processos[i][1])
+        prontos.remove(atual)
+
+        inicio = tempo
+        tempo += processos[atual][1]
+        resultado[atual] = (inicio, tempo)
+
+    return resultado
 
 
 # Round Robin: cada processo roda no maximo `quantum` unidades e volta pro fim da fila
