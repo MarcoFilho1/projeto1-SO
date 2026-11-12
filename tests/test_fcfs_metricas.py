@@ -7,7 +7,6 @@ from metricas import metricas
 
 
 class TestFCFS(unittest.TestCase):
-
     def test_exemplo_enunciado(self):
         processos = [(0, 20), (0, 10), (4, 6), (4, 8)]
         # todos na ordem de chegada (empate fica pela ordem do arquivo)
@@ -28,11 +27,18 @@ class TestFCFS(unittest.TestCase):
 
     def test_um_unico_processo(self):
         # a cpu fica parada ate o processo chegar
-        self.assertEqual(fcfs([(3, 4)]), [(3, 7)])
+        processos = [(3, 4)]
+        esperado = [(3, 7)]
+        self.assertEqual(fcfs(processos), esperado)
+
+    def test_cpu_ociosa_entre_chegadas(self):
+        # a cpu termina em 10 e fica parada ate o processo chegar em 21
+        processos = [(0, 10), (21, 8)]
+        esperado = [(0, 10), (21, 29)]
+        self.assertEqual(fcfs(processos), esperado)
 
 
 class TestMetricas(unittest.TestCase):
-
     def test_exemplo_enunciado(self):
         processos = [(0, 20), (0, 10), (4, 6), (4, 8)]
         resultado = [(0, 20), (20, 30), (30, 36), (36, 44)]
