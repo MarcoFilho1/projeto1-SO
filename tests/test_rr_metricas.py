@@ -44,6 +44,13 @@ class TestRR(unittest.TestCase):
         esperado = [(0, 7), (2, 4)]
         self.assertEqual(rr(processos), esperado)
 
+    def test_chegada_no_fim_do_quantum(self):
+        # P1 chega exatamente em t=2, quando o quantum de P0 termina:
+        # pela regra de desempate, quem chegou entra na fila antes do processo interrompido
+        processos = [(0, 4), (2, 2)]
+        esperado = [(0, 6), (2, 4)]
+        self.assertEqual(rr(processos), esperado)
+
 
 class TestMetricas(unittest.TestCase):
 
