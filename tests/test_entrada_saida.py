@@ -36,6 +36,17 @@ class TestLerProcessos(unittest.TestCase):
     def test_entrada_vazia(self):
         self.assertEqual(ler_processos(""), [])
 
+    def test_arquivo_com_bom_do_bloco_de_notas(self):
+        texto = "\ufeff0 20\n0 10\n"
+        self.assertEqual(ler_processos(texto), [(0, 20), (0, 10)])
+
+    def test_todos_os_pares_na_mesma_linha(self):
+        texto = "0 20 0 10 4 6 4 8\n"
+        self.assertEqual(ler_processos(texto), [(0, 20), (0, 10), (4, 6), (4, 8)])
+
+    def test_separado_por_tab(self):
+        self.assertEqual(ler_processos("0\t20\n4\t6\n"), [(0, 20), (4, 6)])
+
 
 class TestFormatarSaida(unittest.TestCase):
 

@@ -3,14 +3,15 @@ from decimal import Decimal, ROUND_HALF_UP
 
 # Le o texto da entrada e devolve a lista de processos como (chegada, duracao)
 def ler_processos(texto):
+    # o bloco de notas do windows as vezes coloca um caractere invisivel (BOM) no inicio
+    texto = texto.replace("\ufeff", "")
+    # le todos os numeros de uma vez, assim funciona com um par por linha ou tudo numa linha so
+    numeros = [int(x) for x in texto.split()]
+
     processos = []
-    for linha in texto.splitlines():
-        partes = linha.split()
-        # pula linha em branco (ex: quebra de linha sobrando no fim do arquivo)
-        if not partes:
-            continue
-        chegada, duracao = int(partes[0]), int(partes[1])
-        processos.append((chegada, duracao))
+    # os numeros vem em pares: chegada e duracao
+    for i in range(0, len(numeros) - 1, 2):
+        processos.append((numeros[i], numeros[i + 1]))
     return processos
 
 
