@@ -26,6 +26,12 @@ class TestRR(unittest.TestCase):
         esperado = [(0, 28), (2, 12), (4, 20), (6, 26)]
         self.assertEqual(rr(processos), esperado)
 
+    def test_processo_termina_antes_do_quantum(self):
+        # o P0 tem duracao 1, entao termina antes dos 2 do quantum e passa a vez
+        processos = [(0, 1), (0, 5)]
+        esperado = [(0, 1), (1, 6)]
+        self.assertEqual(rr(processos), esperado)
+
 
 class TestMetricas(unittest.TestCase):
 
