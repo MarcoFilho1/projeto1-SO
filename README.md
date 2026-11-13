@@ -9,13 +9,13 @@ O programa le uma lista de processos (tempo de chegada e duracao) e imprime o te
 Precisa de Python 3.8 ou mais novo. Nao usa nenhuma biblioteca externa.
 
 ```
-python3 escalonador.py entrada.txt
+python3 main.py entrada.txt
 ```
 
 Tambem da pra mandar a entrada pelo terminal:
 
 ```
-python3 escalonador.py < entrada.txt
+python3 main.py < entrada.txt
 ```
 
 ## Testes
@@ -26,10 +26,9 @@ python3 -m unittest
 
 ## Organizacao
 
-- `escalonador.py`: programa principal
+- `main.py`: programa principal (le a entrada, roda os algoritmos e imprime a saida)
 - `algoritmos.py`: FCFS, SJF e RR
 - `metricas.py`: calculo das medias
-- `entrada_saida.py`: leitura da entrada e formatacao da saida
 - `tests/`: testes
 - `casos/`: entradas e saidas esperadas usadas no teste de ponta a ponta
 
