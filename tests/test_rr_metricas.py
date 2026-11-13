@@ -51,6 +51,18 @@ class TestRR(unittest.TestCase):
         esperado = [(0, 6), (2, 4)]
         self.assertEqual(rr(processos), esperado)
 
+    def test_cpu_ociosa_com_fila_vazia(self):
+        # P0 termina em 2 e a fila fica vazia ate P1 chegar em 5
+        processos = [(0, 2), (5, 2)]
+        esperado = [(0, 2), (5, 7)]
+        self.assertEqual(rr(processos), esperado)
+
+    def test_um_unico_processo_longo(self):
+        # um processo de duracao 7 precisa de varios quantums ate terminar
+        processos = [(0, 7)]
+        esperado = [(0, 7)]
+        self.assertEqual(rr(processos), esperado)
+
 
 class TestMetricas(unittest.TestCase):
 
