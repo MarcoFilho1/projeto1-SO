@@ -32,6 +32,18 @@ class TestRR(unittest.TestCase):
         esperado = [(0, 1), (1, 6)]
         self.assertEqual(rr(processos), esperado)
 
+    def test_duracao_multipla_do_quantum(self):
+        # duracoes 4 e 2: cada processo usa quantums inteiros e sai da fila ao zerar
+        processos = [(0, 4), (0, 2)]
+        esperado = [(0, 6), (2, 4)]
+        self.assertEqual(rr(processos), esperado)
+
+    def test_duracao_nao_multipla_do_quantum(self):
+        # duracao 5: o ultimo quantum e parcial (1 unidade) e o processo termina antes
+        processos = [(0, 5), (0, 2)]
+        esperado = [(0, 7), (2, 4)]
+        self.assertEqual(rr(processos), esperado)
+
 
 class TestMetricas(unittest.TestCase):
 
