@@ -6,11 +6,11 @@ import unittest
 from pathlib import Path
 
 PASTA_PROJETO = Path(__file__).resolve().parent.parent
-PROGRAMA = PASTA_PROJETO / "escalonador.py"
+PROGRAMA = PASTA_PROJETO / "main.py"
 PASTA_CASOS = PASTA_PROJETO / "casos"
 
 
-# Roda o escalonador com os argumentos dados e devolve o que ele imprimiu
+# Roda o programa com os argumentos dados e devolve o que ele imprimiu
 def rodar(argumentos, entrada=None):
     processo = subprocess.run(
         [sys.executable, str(PROGRAMA)] + argumentos,

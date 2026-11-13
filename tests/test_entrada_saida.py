@@ -1,7 +1,7 @@
 # Testes da leitura da entrada e da formatacao da saida
 import unittest
 
-from entrada_saida import ler_processos, formatar_linha, formatar_numero
+from main import ler_processos, formatar_linha, formatar_numero
 
 
 class TestLerProcessos(unittest.TestCase):
