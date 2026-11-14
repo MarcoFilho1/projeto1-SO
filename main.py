@@ -1,3 +1,4 @@
+# Equipe: Marco Antonio de Vasconcelos Souza Filho (20230047533) e Eliabe Rodrigues Pereira (20230047490)
 # Programa principal: le a entrada, roda os tres algoritmos e imprime as metricas
 import sys
 from decimal import Decimal, ROUND_HALF_UP
@@ -33,6 +34,7 @@ def formatar_linha(sigla, retorno, resposta, espera):
     return sigla + " " + " ".join(numeros)
 
 
+# Le os processos, roda FCFS, SJF e RR e imprime uma linha de metricas para cada um
 def main():
     # le do arquivo passado como argumento, ou do terminal se nao passar nada
     if len(sys.argv) > 1:
