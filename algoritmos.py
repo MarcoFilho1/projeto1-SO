@@ -12,7 +12,7 @@ def fcfs(processos):
     # sorted e estavel, entao em caso de empate a ordem do arquivo e mantida
     ordem = sorted(range(len(processos)), key=lambda i: processos[i][0])
 
-    tempo = 0
+    tempo = 0  # relogio da cpu
     for i in ordem:
         chegada, duracao = processos[i]
         # se a cpu ficou livre e ninguem chegou ainda, pula pro tempo da chegada
@@ -26,16 +26,16 @@ def fcfs(processos):
 
 
 # Shortest Job First (nao preemptivo): entre os que ja chegaram, roda o de menor duracao.
-# Em caso de empate na duracao, vai quem chegou primeiro (e, entre chegadas iguais, quem aparece primeiro no arquivo)
+# Empate na duracao: vai quem chegou primeiro e, se chegaram juntos, quem aparece antes no arquivo
 def sjf(processos):
-    resultado = [None] * len(processos)
     n = len(processos)
+    resultado = [None] * n
     # sorted e estavel, entao em caso de empate a ordem do arquivo e mantida
     ordem = sorted(range(n), key=lambda i: processos[i][0])
 
     proximo = 0  # posicao em `ordem` do proximo processo que ainda nao chegou
     prontos = []  # processos que ja chegaram e aguardam a cpu
-    tempo = 0
+    tempo = 0  # relogio da cpu
 
     while proximo < n or prontos:
         # coloca na lista todo mundo que ja chegou ate o tempo atual
@@ -62,14 +62,14 @@ def sjf(processos):
 # Round Robin: cada processo roda no maximo `quantum` unidades e volta pro fim da fila
 def rr(processos, quantum=2):
     n = len(processos)
-    restante = [duracao for chegada, duracao in processos]
-    inicio = [None] * n
+    restante = [duracao for chegada, duracao in processos]  # quanto falta pra cada processo terminar
+    inicio = [None] * n  # instante em que cada processo rodou pela primeira vez
     fim = [None] * n
 
     ordem = sorted(range(n), key=lambda i: processos[i][0])
     proximo = 0  # posicao em `ordem` do proximo processo que ainda nao chegou
-    fila = deque()
-    tempo = 0
+    fila = deque()  # fila circular dos processos prontos
+    tempo = 0  # relogio da cpu
 
     while proximo < n or fila:
         # coloca na fila todo mundo que ja chegou ate o tempo atual
